@@ -1,8 +1,7 @@
-Topic #40 -
 ----------------------------------------------------------------------------
-Author:     rajeevsahu
+Author:     user1
 Created:    07/13/11 17:56:40
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Hi,
@@ -12,18 +11,18 @@ I am facing some problem while receiving data using QBluetooth library. Actually
 '''QBtSerialPortClient_win32.cpp''' @ line 320
 
 
-{{{
+----
 //QString newArray = QString::fromUtf8(buffer, size);   //      Original code commented by Me
                                         QString newArray(QByteArray(buffer, size));//   added by Me
                                         emit p_ptr->dataReceived(newArray);
-}}}
+----
 
 After modifying this I am able to view the binary data properly, but this is in Desktop version.
 
 I am trying the same thing for Symbian devices, infact I tried to change the following file:
 
 '''QBtSerialPortClient_symbian.cpp''' @ line number 461
-{{{
+----
             //QString receivedString = QString::fromUtf8((char*)iBuffer.Ptr(), iBuffer.Size());// Original Code commented by Me
             QString receivedString(QByteArray((char*)iBuffer.Ptr(), iBuffer.Size()));//Added by Me
 
@@ -33,7 +32,7 @@ I am trying the same thing for Symbian devices, infact I tried to change the fol
             // notify
             QT_TRYCATCH_LEAVING (emit p_ptr->dataReceived (receivedString) );
             break;
-}}}
+----
 
 But the capabilities used are not self signed, so it's not possible for me to use the Built dll in my Application to get the proper  received data.
 
@@ -46,9 +45,9 @@ Please let me know.
 Thanks...
 
 ----------------------------------------------------------------------------
-Author:     rajeevsahu
+Author:     user1
 Created:    07/14/11 08:01:47
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Hey favoritas37,
@@ -56,21 +55,21 @@ Hey favoritas37,
 If you look into the QBluetooth.pro file,  you will find the capabilities for Symbian build like,
 
 
-{{{
+----
 TARGET.CAPABILITY = All -TCB -AllFiles -DRM
-}}}
+----
 
 I am able to build the library with the changes mentioned in my first post and when I tried to install the generated sis file(qbluetooth.sis) alone, on my mobile device it is giving me error like:
 
 
-{{{
+----
 unable to install a protected application from an untrusted supplier
-}}}
+----
 
 Then i tried to use the generated sis file by putting the file in the folder "InstallToDevice",  in my Application pro file like:
 
 
-{{{
+----
 symbian {
     INCLUDEPATH += /epoc32/include/QBluetooth
 
@@ -91,23 +90,23 @@ symbian {
     TARGET.EPOCHEAPSIZE = 0x020000 \
         0x800000
 }
-}}}
+----
 
 Here when I tried to build the application it is giving the error like:
 
 
-{{{
+----
 SIS creation failed
-}}}
+----
 
 after little analysis, I found that it is due to the qbluetooth.sis file. Because when I tried to use the original QBluetooth_selfsigned.sisx file provided by you,  it is working fine:
 
 
-{{{
+----
 customrules.pkg_prerules = ";QBluetooth" \
 "@\"$$(EPOCROOT)Epoc32/InstallToDevice/QBluetooth_selfsigned.sisx\",(0xA003328D)"\
 " "
-}}}
+----
 
 I hope you understood my problem. Please provide your suggestions on this.
 
@@ -118,7 +117,7 @@ Thanks...
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    07/14/11 11:00:45
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Meego is not supported also.
@@ -132,28 +131,28 @@ Regarding the version of the binaries that have the following capabilities: `TAR
 So which are your 2 options:
 
  * If you are a registered developer, you have UIDs assigned to you. Replace the UID of the lirbary with one of yours, keep the capabilities as is and sign the .sis file. When using you must define the new UID that you used (as mentioned above).
- * If you want to use self signed capabilities, change the UID from '''0x2003328D '''to''' 0xA003328D''' and replace the capabilities with the following {{{[[BR]]
-{{{
+ * If you want to use self signed capabilities, change the UID from '''0x2003328D '''to''' 0xA003328D''' and replace the capabilities with the following ----[[BR]]
+----
 TARGET.CAPABILITY += Location
         LocalServices \
         NetworkServices \
         ReadUserData \
         UserEnvironment \
-        WriteUserData}}} Once again when using the .sis file be careful to use the correct UID.
-}}}
+        WriteUserData---- Once again when using the .sis file be careful to use the correct UID.
+----
 
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    07/14/11 11:11:41
-Moderators:
+
 ----------------------------------------------------------------------------
 
 You might also find useful the following wiki page: https://projects.developer.nokia.com/qbluetooth/wiki/binaries
 
 ----------------------------------------------------------------------------
-Author:     rajeevsahu
+Author:     user1
 Created:    07/14/11 11:49:26
-Moderators:
+
 ----------------------------------------------------------------------------
 
 favoritas37,
@@ -162,7 +161,7 @@ I have just changed the code in the QBtSerialPortClient_symbian.cpp file, and ev
 
 Bluetooth.pro:
 
-{{{
+----
 uid3 = 0x2003328D
 
 QT += xml
@@ -349,12 +348,12 @@ else {
     }
 }
 
-}}}
+----
 
 My application pro file:
 
 
-{{{
+----
 # -------------------------------------------------
 # Project created by QtCreator 2011-06-16T14:35:19
 # -------------------------------------------------
@@ -412,7 +411,7 @@ symbian::LIBS += -lapgrfx \
     -leikcore \
     -lavkon
 RESOURCES += MyBluetoothAppResource.qrc
-}}}
+----
 
 Also I tried to build the Library using protected range UUID i.e. 0x20048E3F, 0x20048E41, which I got from symbian signed but result is same.
 
