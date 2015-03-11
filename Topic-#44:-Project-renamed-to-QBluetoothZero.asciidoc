@@ -1,8 +1,6 @@
-Topic #44 - Project renamed to QBluetoothZero
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    01/05/12 00:59:53
-Moderators:
 ----------------------------------------------------------------------------
 
 >From the official release of QBluetooth, part of the Connectivity module of Qt Mobility, there was a naming conflict that needed to be resolved to avoid future problems.
