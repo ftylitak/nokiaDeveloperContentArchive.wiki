@@ -1,8 +1,7 @@
-Topic #21 - exception using QBluetooth QBtDeviceDiscoverer
 ----------------------------------------------------------------------------
-Author:     dmartino
+Author:     user1
 Created:    02/16/11 17:33:37
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Hi!
@@ -13,30 +12,23 @@ I'm trying to discover the devices. I'm using Bluesoleil.
 
 My header file is:
 
-{{{
+----
 #ifndef DISCOVERER_H
-}}}
-{{{
 #define DISCOVERER_H
-
 #include <QBluetooth.h> #include <QObject>
 
 class Discoverer : QObject {
-
   Q_OBJECT
-
 public:
-
   Discoverer(QObject* parent = 0);
 
 };
-}}}
-{{{
 #endif // DISCOVERER_H
-}}}
+----
+
 My .cpp file is:
 
-{{{
+----
 #include "discoverer.h"
 #include <QBluetooth.h>
 #include <QDebug>
@@ -60,7 +52,8 @@ Discoverer::Discoverer(QObject* parent):
 
     qDebug() << "discovering finita";
 }
-}}}
+----
+
 I don't know  how to resolve the exception that i got in Application output:
 
 Exception at 0x6876562f, code: 0xc0000005: write access violation at: 0x1101407, flags=0x0
@@ -76,16 +69,16 @@ Many thanks!
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    02/20/11 19:00:53
-Moderators:
+
 ----------------------------------------------------------------------------
 
 One problem that you might face here is that the startDiscovery function is not blocking so you will end up in an endless loop.
 So you would better connect to the signals :
-{{{
+----
 void    newDeviceFound (const QBtDevice &remoteDevice)
 void    discoveryStopped ()
 void    discoveryStarted ()
-}}}
+----
 and try to handle the information.
 
 Tip N.2: better call the functions that you want outside of the object constructor.
@@ -93,7 +86,7 @@ Tip N.2: better call the functions that you want outside of the object construct
 So to sum up, your code should more or less look like this:
 
 Discoverer.h
-{{{
+----
 #ifndef DISCOVERER_H
 #define DISCOVERER_H
 #include <QBluetooth.h>
@@ -116,11 +109,11 @@ private:
         QBtDeviceDiscoverer* deviceDiscoverer;
 };
 #endif // DISCOVERER_H
-}}}
+----
 
 
 and Discoverer.cpp
-{{{
+----
 #include "discoverer.h"
 #include <QDebug>
 #include <iostream>
@@ -171,5 +164,5 @@ void Discoverer::discoveryStopped()
 
         qDebug() << "discovering finita";
 }
-}}}
+----
 
