@@ -1,8 +1,6 @@
-Topic #23 - QBtDeviceDiscoverer always busy for the discovery
 ----------------------------------------------------------------------------
-Author:     dmartino
+Author:     user1
 Created:    02/24/11 17:34:34
-Moderators:
 ----------------------------------------------------------------------------
 
 Hi,
