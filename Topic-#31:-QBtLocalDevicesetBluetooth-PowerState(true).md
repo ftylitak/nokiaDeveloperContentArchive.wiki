@@ -1,8 +1,7 @@
-Topic #31 - QBtLocalDevice::setBluetoothPowerState(true)
 ----------------------------------------------------------------------------
-Author:     erespia2
+Author:     user1
 Created:    03/18/11 13:04:28
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Hi!!!
@@ -23,7 +22,7 @@ Thanks.
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    03/18/11 15:01:30
-Moderators:
+
 ----------------------------------------------------------------------------
 
 To use the !QBtLocalDevice:setBluetoothPowerState (true) you need to use a binary other than those with the selfsigned capabilities.
@@ -33,15 +32,15 @@ I think it needs the '''!WriteDeviceData''' capability which can be used only wh
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    03/18/11 15:02:27
-Moderators:
+
 ----------------------------------------------------------------------------
 
 I forgot to mention that currently we have not function that returns the Bluetooth devices stored as friends.
 
 ----------------------------------------------------------------------------
-Author:     erespia2
+Author:     user1
 Created:    03/18/11 16:06:19
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Yes, I can sign, you can pass me. sis file with all the available Capabilities?
@@ -67,19 +66,19 @@ Message #144 - CRASH: QBtLocalDevice::setBluetoothPowerState(true)
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    03/18/11 16:29:40
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Firstly, i suppose the code that you posted should look like this (careful with the signal signature: it takes argument "const &QBtDevice" not "QBtDevice"):
 
-{{{
+----
 QBtDeviceDiscoverer* deviceDiscoverer = new QBtDeviceDiscoverer(this);
 
 connect(deviceDiscoverer, SIGNAL(newDeviceFound (const &QBtDevice)),
         this, SLOT (handlerFunction (const &QBtDevice)));
 
 deviceDiscoverer-> startDiscovery ();
-}}}
+----
 Now, how you could do the operation you asked...
 
 a) create a file in the same directory as the application running.
@@ -93,9 +92,9 @@ Maybe you will ask why to have both input file and QList. QList can be used as t
 Mind that you don't have to store the whole data from each QBtDevice. It name and address will be enough.
 
 ----------------------------------------------------------------------------
-Author:     erespia2
+Author:     user1
 Created:    03/18/11 17:07:44
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Ok, I understand what you mean more or less, is a good idea. Thanks
@@ -105,28 +104,28 @@ With regard to the library with all the necessary permissions to run QBtLocalDev
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    03/18/11 18:06:26
-Moderators:
+
 ----------------------------------------------------------------------------
 
 In the slot that you will connect with the [http://www.csd.uoc.gr/%7Eftylitak/QBluetooth_repo_doc/class_q_bt_device_discoverer.html#ae5005eee0f36cab45bb63460ba30a5ac discoveryStarted] () signal, you will call startDiscovery(). So whenever the discovery stops, you restart it.
 
 And once more,  the following can't be valid C++ code
-{{{
+----
 QBtDeviceDiscoverer * QBtDeviceDiscoverer deviceDiscoverer = new (this);
-}}}
+----
 
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    03/18/11 18:37:00
-Moderators:
+
 ----------------------------------------------------------------------------
 
 TARGET.CAPABILITY = All -TCB -[https://projects.forum.nokia.com/qbluetooth/wiki/AllFiles AllFiles?] -DRM
 
 ----------------------------------------------------------------------------
-Author:     erespia2
+Author:     user1
 Created:    03/18/11 19:29:55
-Moderators:
+
 ----------------------------------------------------------------------------
 
 I can not use the debugger, because my certificate can not open the
@@ -141,9 +140,9 @@ Maybe my signing certificate that is not used?
 Thanks
 
 ----------------------------------------------------------------------------
-Author:     erespia2
+Author:     user1
 Created:    03/24/11 19:46:00
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Hello.
