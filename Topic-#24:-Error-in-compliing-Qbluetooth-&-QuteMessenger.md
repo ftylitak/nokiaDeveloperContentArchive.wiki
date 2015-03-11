@@ -1,8 +1,7 @@
-Topic #24 - Error in compliing Qbluetooth & QuteMessenger
 ----------------------------------------------------------------------------
-Author:     alex_hui
+Author:     user1
 Created:    03/02/11 17:10:25
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Hi all,
@@ -39,9 +38,9 @@ In Case 2A&B, i use Qt Creator (Nokia Qt SDK) to compile it, is that the problem
 Looking forward to your help and really need that urgently. Thank you.
 
 ----------------------------------------------------------------------------
-Author:     alex_hui
+Author:     user1
 Created:    03/02/11 18:45:04
-Moderators:
+
 ----------------------------------------------------------------------------
 
 > Hi all, This is my first post here and I hope someone can help to to solve this problem cause I was stuck in this problem for so long, it really makes me frustrating in my developing process :( BTW, I have problem in successfully compile both the QBluetooth library and  QuteMessenger  application. I tried many different methods and had follow  different instruction but still can't success in it, I would like to know if the link I posted below give the correct steps in compiling Qbluetooth & QuteMessenger http://cacovsky.wordpress.com/2011/01/15/using-the-qbluetooth-library-with-symbian-s60-5th-edition/ Case 1. I tried uninstall all related software, application and follow the steps given in the above but still can't success. I tried it in windows Vista with both S60-5th SDK & symbian ^ 3 SDK installed, but the errors show "Unable to acquire a device for port ". It appears to be in use. What's wrong with it? Case 2. I tried another time in win 7 with the same setting as the link I posted.  A. For compiling QBluetooth, the error shows "WARNING: c:\Users\51177407\Documents\Project\QBluetooth\source\QBluetooth.pro:149 : Unescaped backslashes are deprecated. c:\....\Documents\Project\QBluetooth\source\QBluetooth.pro:174 : Parse Error ('}*/') c:\....\Documents\Project\QBluetooth\source\QBluetooth.pro:174 : Unterminated conditional block at end of file Error processing project file: C:/..../Documents/Project/QBluetooth/source/QBluetooth.pro The process "c:/nokiaqtsdk/simulator/qt/mingw/bin/qmake.exe " exited with code %2. Error while building project QBluetooth (target: Qt Simulator) When executing build step 'qmake'" B.  For compiling QuteMessenger  , it shows lots of 118 errors like  "BtServicehas  not been declared" (other errors are similar, all relating to bluetooth service) In Case 2A&B, i use Qt Creator (Nokia Qt SDK) to compile it, is that the problem? Looking forward to your help and really need that urgently. Thank you.^
@@ -49,7 +48,7 @@ Moderators:
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    03/02/11 18:53:52
-Moderators:
+
 ----------------------------------------------------------------------------
 
 What do you mean by reposting what you wrote above?
@@ -63,9 +62,9 @@ Finally, is it mandatory for you to compile the library? If yes, you want to gen
 Please clarify these for me to be able to help you.
 
 ----------------------------------------------------------------------------
-Author:     alex_hui
+Author:     user1
 Created:    03/03/11 08:40:50
-Moderators:
+
 ----------------------------------------------------------------------------
 
 I'm using Windows 7 ultimate 32 bits and still can't successfully compile both the QBluetooth library and QuteMessenger, the following is the list of software installed on my machine:
@@ -86,7 +85,7 @@ Thank for your help.
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    03/03/11 15:16:35
-Moderators:
+
 ----------------------------------------------------------------------------
 
 First thing, i would suggest not to place the project folder to "My documents". Select a directory path which doesn't contains spaces (they are not identified by the !ActivePerl).
@@ -108,9 +107,9 @@ A small comment on "#include <QBluetooth>": it is logical it didn't wor, the lib
 Waiting for you answer...[[BR]]
 
 ----------------------------------------------------------------------------
-Author:     alex_hui
+Author:     user1
 Created:    03/04/11 04:44:58
-Moderators:
+
 ----------------------------------------------------------------------------
 
 In my windows 7 it seems I was finally successfully compile the QBluetooth library as the result of the compilation is a package called QBluetooth_0x2003328D.sis, and it  is in the folder QBluetooth\source\. Is that mean the QBluetooth library compile successfully?
@@ -124,7 +123,7 @@ Thank you so much for your help again.
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    03/05/11 16:01:33
-Moderators:
+
 ----------------------------------------------------------------------------
 
 To begin with, if the library was successully compiled and the .sis file was created then you are done from the part of compiling the library.
@@ -142,9 +141,9 @@ Next step is how to use the produced library files. In the wiki there is plenty 
 The first two links use the produced library files directly and the third uses the .sis file (Shared DLL). It's your choise...
 
 ----------------------------------------------------------------------------
-Author:     alex_hui
+Author:     user1
 Created:    03/18/11 05:35:31
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Hi, it's me back again.
@@ -157,7 +156,7 @@ What's up with that? Can anyone help me on that? Thanks.
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    03/18/11 15:47:14
-Moderators:
+
 ----------------------------------------------------------------------------
 
 As it seems you haven't compiled successfully the QBluetooth library, that is why the `QBluetooth_0x2003328D.dso is not found.`
