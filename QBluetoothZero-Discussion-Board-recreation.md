@@ -34,7 +34,7 @@ This is an attempt of restoring as many as possible discussions from the already
 * [[Topic #36: no rule to make targer - error|Topic-#36:-no-rule-to-make-targer---error]]
 * [[Topic #37: QBtSerialPortServersendData(QByteArray)|Topic-#37:-QBtSerialPortServersendData(QByteArray-)]]
 * [[Topic #38: QBtSerialPortServerstartServer causes segfault in N8|Topic-#38:--QBtSerialPortServerstartServer-causes-segfault-in-N8]]
-* [[Topic #39: How to Send and Receive Data Using QBluetooth library!|Topic-#39:-How-to-Send-and-Receive-Data-Using-QBluetooth-library!]]
+* [[Topic #39: How to Send and Receive Data Using QBluetooth library|Topic-#39:-How-to-Send-and-Receive-Data-Using-QBluetooth-library]]
 * [[Topic #40: Problem in receiving binary data using QBluetooth library...|Topic-#40:-Problem-in-receiving-binary-data-using-QBluetooth-library...]]
 * [[Topic #41: Qbluetooth undefined reference to|Topic-#41:--Qbluetooth--undefined-reference-to]]
 * [[Topic #42: Pairing the Bluetooth device|Topic-#42:-Pairing-the-Bluetooth-device]]
