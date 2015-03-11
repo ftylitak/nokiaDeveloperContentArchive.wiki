@@ -1,8 +1,7 @@
-Topic #45 - QBluetoothZero or QuteMessenger not run on FP1
 ----------------------------------------------------------------------------
-Author:     nfrfab
+Author:     user1
 Created:    02/05/12 21:27:42
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Hi all. I have a problen and I can find the error. My problem is:
@@ -20,7 +19,7 @@ Note: I don't speak English.
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    02/06/12 11:35:27
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Hello, i saw your posts in the Discussion Boards yesterday but i didn't have time to reply.
@@ -33,9 +32,9 @@ Also since you are targeting S60 FP1 you would better use Qt 4.6.3. So yes you n
 Regards.
 
 ----------------------------------------------------------------------------
-Author:     nfrfab
+Author:     user1
 Created:    02/07/12 00:09:58
-Moderators:
+
 ----------------------------------------------------------------------------
 
 The version I use is: Nokia_Qt_SDK_Win_offline_v1_0_2_en.exe (Qt Creator version 2.0.1, Qt Simulator version 1.0.1, Qt for Symbian 4.6.3, Qt for Maemo 4.6.3, qt mobility 1.0.2). I think it work perfect with QBluetoothZero but I not sure (in Qt Creator Menu-> Help -> About Qt Creator... say : Based on Qt 4.7.0 (32 bit) Built on Sep 9 2010...
@@ -44,15 +43,15 @@ With this version of Qt I never had problems. But if you think it not work I'll 
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    02/07/12 12:12:42
-Moderators:
+
 ----------------------------------------------------------------------------
 
 No the version you are using is fine. The "Based on Qt 4.7.0 (32 bit) Built on Sep 9 2010" corresponds to the Qt Creator itself. So you are using Qt 4.6.3 for your application which is fine.
 
 ----------------------------------------------------------------------------
-Author:     nfrfab
+Author:     user1
 Created:    02/08/12 23:53:31
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Ok. If you find the problem of library, Please let me know. Thank.
@@ -60,7 +59,7 @@ Ok. If you find the problem of library, Please let me know. Thank.
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    02/12/12 19:32:25
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Hello once again, at some time i recompiled the library as it should be and  here is the produced binary: https://projects.developer.nokia.com/qbluetooth/files/QBluetoothZeroFP1.sis
@@ -72,18 +71,18 @@ Any way, because i am running short on time i can't thoroughly test it so if you
 Regards.
 
 ----------------------------------------------------------------------------
-Author:     nfrfab
+Author:     user1
 Created:    02/13/12 04:03:28
-Moderators:
+
 ----------------------------------------------------------------------------
 
 I installed on two phones (n95-3), does not work (Feature not supported). Anyway, thank you.
 
 
 ----------------------------------------------------------------------------
-Author:     fluxlinkage
+Author:     user2
 Created:    08/20/12 09:34:57
-Moderators:
+
 ----------------------------------------------------------------------------
 
 I have the same problem on my N95.
@@ -101,7 +100,7 @@ Note: I don't speak English, either.
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    08/27/12 18:04:05
-Moderators:
+
 ----------------------------------------------------------------------------
 
 The binaries for the Symbian FP1 are now updated, following your suggestion.
@@ -111,9 +110,9 @@ As of now they are a separate download since they vary not only to the generated
 I have tested it on a Nokia E51 and it worked but i would really appreciate if someone could confirm it as well.
 
 ----------------------------------------------------------------------------
-Author:     fluxlinkage
+Author:     user2
 Created:    08/28/12 05:58:19
-Moderators:
+
 ----------------------------------------------------------------------------
 
 It works on my Nokia N95.
@@ -121,7 +120,7 @@ It works on my Nokia N95.
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    08/28/12 10:36:07
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Glad to hear, thank you very much!
