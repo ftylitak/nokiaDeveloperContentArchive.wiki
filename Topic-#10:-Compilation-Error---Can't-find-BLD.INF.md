@@ -1,7 +1,7 @@
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    12/16/10 11:51:58
-Moderators:
+
 ----------------------------------------------------------------------------
 
 <Original written by "tech.spvn", moved from "How to compile QBluetooth">
@@ -11,7 +11,7 @@ Hey guy! I've tried compiled bluetooth library by Carbide, I've follow a  member
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    12/16/10 12:10:13
-Moderators:
+
 ----------------------------------------------------------------------------
 
 As a reply to the question of '''tech.spvn'''...
