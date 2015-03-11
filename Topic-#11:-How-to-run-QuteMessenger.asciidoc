@@ -51,15 +51,15 @@ I found a little issue which was not letting me compile successfully !QuteMessen
 
 In the line 37 of the file !QuteMessenger.pro; apparently, there is a little mistake; it shows:
 
-{{{
+----
 "@\"$(EPOCROOT)Epoc32/InstallToDevice/QBluetooth_selfsigned.sisx\",(0xA003328D)"\
-}}}
+----
 
 Here, I only managed to compile when I changed it to:
 
-{{{
+----
 "@\"$$(EPOCROOT)Epoc32/InstallToDevice/QBluetooth_selfsigned.sisx\",(0xA003328D)"\
-}}}
+----
 
 (note the “$$” just before “(EPOCROOT)” ). 
 
