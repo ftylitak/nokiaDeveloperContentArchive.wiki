@@ -1,6 +1,5 @@
-Topic #30 - Method to receive data!
 ----------------------------------------------------------------------------
-Author:     ravi4frenz
+Author:     user1
 Created:    03/17/11 23:28:02
 Moderators:
 ----------------------------------------------------------------------------
@@ -19,7 +18,7 @@ Since you are using the binaries provided, the .pro file that you posted is not 
 
 This is how it should be:
 
-{{{
+----
 #-------------------------------------------------
 #
 # Project created by QtCreator 2011-01-22T14:51:27
@@ -65,7 +64,7 @@ symbian {
 
     DEPLOYMENT += customrules
 }
-}}}
+----
 Make sure, before building your application, that you copied the binary files provided (bin\Symbian_S60_3rd_FP1\epoc32 folder) in your S60 SDK epoc32 root folder.
 
 Now you should be ready.
@@ -85,7 +84,7 @@ This is a much easier way than calling receiveData whenever you want to handle t
 :)
 
 ----------------------------------------------------------------------------
-Author:     ravi4frenz
+Author:     user1
 Created:    03/18/11 19:18:16
 Moderators:
 ----------------------------------------------------------------------------
@@ -95,21 +94,21 @@ Thank you all for the quick replies and help! Actually I have tried to embed the
 Hi favoritas37, actually I don't think that the device will automatically write the data to the SerialPort connection, so I may not receive the data. But it will worth a try! Thanks again!
 
 ----------------------------------------------------------------------------
-Author:     ravi4frenz
+Author:     user1
 Created:    03/18/11 19:37:15
 Moderators:
 ----------------------------------------------------------------------------
 
 Sir! I have packaged the self signed file as you said, but I thin the problem is with the class QBtSingleDeviceSelectorUI. Because whenever I have built the application with these lines only I get the error. '''Unable to execute file for security reasons'''
-{{{
+----
 QBtSingleDeviceSelectorUI *btSelectUi = new QBtSingleDeviceSelectorUI;
     btSelectUi->show();
-}}}
+----
 
 But after building it without these lines, I can run the app normally.
 
 ----------------------------------------------------------------------------
-Author:     ravi4frenz
+Author:     user1
 Created:    03/18/11 21:49:01
 Moderators:
 ----------------------------------------------------------------------------
@@ -125,7 +124,7 @@ Moderators:
 Can you please say which are the unwanted capabilities in case someone experiences the same problem?
 
 ----------------------------------------------------------------------------
-Author:     ravi4frenz
+Author:     user1
 Created:    03/19/11 14:07:43
 Moderators:
 ----------------------------------------------------------------------------
