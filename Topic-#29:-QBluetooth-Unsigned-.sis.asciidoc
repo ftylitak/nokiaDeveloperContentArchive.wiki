@@ -1,7 +1,7 @@
 ----------------------------------------------------------------------------
-Author:     derick.lungaho
+Author:     user1
 Created:    03/16/11 14:16:49
-Moderators:
+
 ----------------------------------------------------------------------------
 
 This is for favoritas37.
@@ -16,7 +16,7 @@ Derick
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    03/16/11 16:30:38
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Hello, test the following:
@@ -25,20 +25,20 @@ Hello, test the following:
 
 I used the following capabilities:
 
-{{{
+----
 TARGET.CAPABILITY += Location
         LocalServices \
         NetworkServices \
         ReadUserData \
         UserEnvironment \
         WriteUserData
-}}}
+----
 Is it ok?[[BR]]
 
 ----------------------------------------------------------------------------
-Author:     derick.lungaho
+Author:     user1
 Created:    03/16/11 16:51:06
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Thanks.
@@ -76,7 +76,7 @@ Best,
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    03/16/11 17:15:59
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Ready: https://projects.forum.nokia.com/qbluetooth/files/QBluetooth_unsigned_%28Open_signed_capabilities%29.zip
@@ -84,9 +84,9 @@ Ready: https://projects.forum.nokia.com/qbluetooth/files/QBluetooth_unsigned_%28
 I placed 2 files, one for Debug and one for Release. :)
 
 ----------------------------------------------------------------------------
-Author:     derick.lungaho
+Author:     user1
 Created:    03/16/11 17:23:45
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Thanks! :)
