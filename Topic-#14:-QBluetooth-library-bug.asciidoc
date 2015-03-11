@@ -1,14 +1,15 @@
-Topic #14 - QBluetooth library bug?
 ----------------------------------------------------------------------------
-Author:     nadiolina82
+Author:     user1
 Created:    01/27/11 11:43:06
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Hi guys,
 I have a problem with discovery devices.
 When I can't find any device in the range the application crashes.
-This is my code:
+This is my code
+
+----
 void Neighbours::getNeighboursBTs(QString javascriptmethod)
         {
         if(deviceDiscoverer)
@@ -67,13 +68,14 @@ void Neighbours::deviceDiscoveryCompleteReport()
         disconnect(deviceDiscoverer, SIGNAL(discoveryStopped()), this, SLOT(deviceDiscoveryCompleteReport()));
         disconnect(deviceDiscoverer, SIGNAL(newDeviceFound(const QBtDevice &)), this,SLOT(populateDeviceList(const QBtDevice &)));
         disconnect(deviceDiscoverer,SIGNAL(error (QBtDeviceDiscoverer:eviceDiscoveryErrors)), this, SLOT(deviceDiscoveryErrors(QBtDeviceDiscoverer::DeviceDiscoveryErrors)));
-
-
-
 }
+----
+
 When no bt devices is found, i can see an alert with string "discoveryStarted", then the application crashes.
 What's wrong?
 Another problem is when i try to use startDiscovery  () with getInquiredDevices(), in this way:
+
+----
 {
                 /*connect(deviceDiscoverer,SIGNAL(discoveryStarted()), this, SLOT(discoveryStarted()));
                 connect(deviceDiscoverer, SIGNAL(discoveryStopped()), this, SLOT(deviceDiscoveryCompleteReport()));
@@ -101,33 +103,34 @@ else
 {
 debug(QString::number(foundDevices.length()) + " bts");
 }
+----
 
 Please help me.
 
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    01/27/11 12:30:29
-Moderators:
+
 ----------------------------------------------------------------------------
 
 One minor thing, change the definition of the funtion
 
-{{{
+----
 void Neighbours::populateDeviceList(QBtDevice newDevice);
-}}}
+----
 to
 
-{{{
+----
 void Neighbours::populateDeviceList(const QBtDevice& newDevice);
-}}}
+----
 
 Then, what you can do that would make it easier for us to help is: run the application in debug mode and copy paste here all the console output.
 The portion of the code that you posted seems ok...
 
 ----------------------------------------------------------------------------
-Author:     nadiolina82
+Author:     user1
 Created:    01/27/11 13:18:16
-Moderators:
+
 ----------------------------------------------------------------------------
 
 The error is:
@@ -142,7 +145,7 @@ On the cnsole i can see:
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    01/27/11 14:01:10
-Moderators:
+
 ----------------------------------------------------------------------------
 
 If it is helpful, the User:130 means that an array (or pointer or anything like that) goes out of bounds.
@@ -152,7 +155,7 @@ Have you initialized "foundDevices"?
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    01/27/11 14:12:39
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Also, deviceDiscoverer->startDiscovery() is not blocking method so you can't use any other relevant to it code in the same function.
