@@ -1,8 +1,7 @@
-Topic #32 - Releasing QBluetooth for general use
 ----------------------------------------------------------------------------
-Author:     ltomuta
+Author:     user1
 Created:    03/18/11 20:04:52
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Hi!
@@ -22,7 +21,7 @@ Lucian
 ----------------------------------------------------------------------------
 Author:     lpvalente
 Created:    03/20/11 19:40:46
-Moderators:
+
 ----------------------------------------------------------------------------
 
 > Hi! This library seems to be of interest for several developers and it is quite likely that some of them will find it useful enough for use in their published applications. However for that to happend you must ensure that the library can be distributed with apps (e.g. in Ovi Store) which would require that:
@@ -46,7 +45,7 @@ In this case can we just use all possible grantable capabilities for Express Sig
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    03/23/11 17:36:09
-Moderators:
+
 ----------------------------------------------------------------------------
 
 > * the library has a unique name which does not clash with other similar libraries (or with the self-signed version of itself)
@@ -58,7 +57,7 @@ Does that mean that we have to change the name of the project because of the off
 ----------------------------------------------------------------------------
 Author:     lpvalente
 Created:    03/23/11 22:15:21
-Moderators:
+
 ----------------------------------------------------------------------------
 
 The "name" refers to the UID the library uses
@@ -66,7 +65,7 @@ The "name" refers to the UID the library uses
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    03/24/11 11:24:48
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Yes Luis i understand the difference. I am talking about the name itself (apart from the issue of the UID).
