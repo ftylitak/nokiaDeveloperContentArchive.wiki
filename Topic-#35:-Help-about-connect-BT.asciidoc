@@ -1,6 +1,5 @@
-Topic #35 - Help about connect BT
 ----------------------------------------------------------------------------
-Author:     erespia2
+Author:     user1
 Created:    04/03/11 18:35:10
 Moderators:
 ----------------------------------------------------------------------------
@@ -24,7 +23,7 @@ But from what i understand, that's not the case you are looking for. You want to
 I am not sure if this is even possible, but i am almost sure that it can't be done from this library.
 
 ----------------------------------------------------------------------------
-Author:     erespia2
+Author:     user1
 Created:    04/04/11 14:56:00
 Moderators:
 ----------------------------------------------------------------------------
