@@ -1,13 +1,12 @@
-Topic #42 - Pairing the Bluetooth device
 ----------------------------------------------------------------------------
-Author:     naimidrees
+Author:     user1
 Created:    10/31/11 16:31:41
-Moderators:
+
 ----------------------------------------------------------------------------
 
 I want to pairing the bluetooth device. In QBluetooth we found a function as blow,
 
-{{{
+----
 TBool QBtLocalDevicePrivate::AddNewDevice(const QBtDevice& device)
 {
     try
@@ -74,15 +73,15 @@ TBool QBtLocalDevicePrivate::AddNewDevice(const QBtDevice& device)
 
     return true;
 }
-}}}
+----
 
 But I did not pair the device. I can communicate with the device successfully by pair the device manually.
 Anybody can help me.
 
 ----------------------------------------------------------------------------
-Author:     naimidrees
+Author:     user1
 Created:    11/01/11 18:26:50
-Moderators:
+
 ----------------------------------------------------------------------------
 
 We have tried above code but it is not working.
