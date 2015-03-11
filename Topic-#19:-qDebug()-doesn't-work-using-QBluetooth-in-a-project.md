@@ -1,75 +1,26 @@
-Topic #19 - qDebug() doesn't work using QBluetooth in a project
 ----------------------------------------------------------------------------
-Author:     dmartino
+Author:     user1
 Created:    02/12/11 13:37:41
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Hi!
 
 I'm using QBluetooth on windows. I have this code: 
 
+----
 #include "discoverer.h"
-{{{
 #include <QBluetooth.h>
-}}}
-
-{{{
 #include <QDebug>
-}}}
-
-{{{
 #include <QCoreApplication>
-}}}
 
-{{{
-
-}}}
-
-{{{
-
-}}}
-
-{{{
-Discoverer::Discoverer(QObject* parent):QObject(parent)
-}}}
-
-{{{
-{
-}}}
-
-{{{
+    Discoverer::Discoverer(QObject* parent):QObject(parent)
     QBtDeviceDiscoverer* discoverer = new QBtDeviceDiscoverer(this);
-}}}
-
-{{{
     qDebug() << "discovering ...";
-}}}
-
-{{{
     discoverer->startDiscovery();
-}}}
-
-{{{
-
-}}}
-
-{{{
     QList<QBtDevice> deviceList = discoverer->getInquiredDevices();
-}}}
-
-{{{
      qDebug() << "there are" << deviceList.size() << "devices in range";
-}}}
-
-{{{
-
-}}}
-
-{{{
-}
-}}}
-
+----
 
 I don't know why qDebug() call doesn't print in Application Output. It worked fine, before the installation of the "debugging tools for windows" ...
 
@@ -80,7 +31,7 @@ Thanks!
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    02/20/11 19:23:17
-Moderators:
+
 ----------------------------------------------------------------------------
 
 I tested it with the code you posted to an other thread and it works fine.
@@ -88,9 +39,9 @@ I tested it with the code you posted to an other thread and it works fine.
 And i will suppose it works for you too now, isn't it?
 
 ----------------------------------------------------------------------------
-Author:     dmartino
+Author:     user1
 Created:    02/21/11 18:12:45
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Hi favoritas37,
@@ -107,13 +58,10 @@ QObject::connect: Cannot queue arguments of type 'QBtDevice'
 
 I inserted this function call at the top of the main class:
 
+----
  int queued = qRegisterMetaType<QBtDevice>("QBtDevice");
-{{{
-qDebug() << queued;
-}}}
-{{{
-
-}}}
+ qDebug() << queued;
+----
 
 
 I used the macro Q_DECLARE_METATYPE(QBtDevice) in the header file but I've any change ...
@@ -123,7 +71,7 @@ Many thanks!
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    02/21/11 21:45:25
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Interesting, it happed to me the very first time i wrote a program for the library...but i forgot it ever since...
@@ -134,9 +82,9 @@ If anyone has any idea it would be great.
 PS. to the application that i mentioned earlier, i removed the line that you posted and still works fine....no idea..
 
 ----------------------------------------------------------------------------
-Author:     dmartino
+Author:     user1
 Created:    02/23/11 13:11:14
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Hi favoritas37,
