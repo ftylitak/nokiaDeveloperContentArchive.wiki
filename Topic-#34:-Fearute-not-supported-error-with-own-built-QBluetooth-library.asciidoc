@@ -1,8 +1,7 @@
-Topic #34 - "Fearute not supported error" with own built QBluetooth library!
 ----------------------------------------------------------------------------
-Author:     ravi4frenz
+Author:     user1
 Created:    04/03/11 18:07:26
-Moderators:
+
 ----------------------------------------------------------------------------
 
 I have developed an application using QBluetooth and QMobility, with Location capability! But when I run it it shows '''Unable to execute file for security reasons!''', thus I came to know that QBluetooth self signed (for S60 3rd FP1) does not have '''Location''' capabilities. It can be found when installing the library it does not shows Location capability either.
@@ -16,7 +15,7 @@ I have successfully used and developed another application with the library with
 I request someone here to help. I have read a discussion with an identical condition but it didn't work in my case.
 
 
-{{{
+----
 uid3 = 0x8003328D
 
 QT += core
@@ -202,7 +201,7 @@ else {
     }
 }
 
-}}}
+----
 
 
 This is my pro file.
@@ -212,9 +211,9 @@ I have even changed that UID something out of protected range, but still no use.
 help me!!
 
 ----------------------------------------------------------------------------
-Author:     ravi4frenz
+Author:     user1
 Created:    04/04/11 12:33:08
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Sir, thanks for the reply. Actually my Device supports GPS but only through a external GPS module. I have already done some Location based applications using Qt successfully. Whenever I try to use the GPS functions the mobile will ask us to select an external device. So I see no problem with the device.
@@ -226,20 +225,20 @@ So please provide me package with almost all Capabilities, If you need I have on
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    04/04/11 13:00:49
-Moderators:
+
 ----------------------------------------------------------------------------
 
 The package you request already exists under the folder ''bin/Symbian_S60_3rd_FP1/epoc32/!InstallToDevice/QBluetooth.sis''. Its capabilities are:
 
-{{{
+----
 TARGET.CAPABILITY = All -TCB -AllFiles -DRM
-}}}
+----
 To get it, checkout the SVN repository and you are ready. Just remember that you have to sign it.
 
 ----------------------------------------------------------------------------
-Author:     ravi4frenz
+Author:     user1
 Created:    04/04/11 13:46:42
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Sir, so far I have used that file only but whenever I try to use an application it shows unable to execute file for security reasons. This is that application's pro file. Another application using that same DLL works fine but that capabilities are
@@ -257,7 +256,7 @@ My applications shows the '''Unable to execute file for security reasons''' only
 
 
 
-{{{
+----
 #-------------------------------------------------
 #
 # Project created by QtCreator 2011-03-31T18:49:16
@@ -306,7 +305,7 @@ symbian {
 RESOURCES += \
     ImageResource.qrc
 
-}}}
+----
 
 
 [Sir please note that, '''When installing the QBluetooth_selfsigned.sisx, the phone will show the capabilities that the installing application has. In that list also "The Location capabilities are not shown."''']
@@ -320,7 +319,7 @@ Look at the installation screen shot below, It does not shows Location capabilit
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    04/04/11 14:27:01
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Be careful, i didn't mention you should use '''QBluetooth_selfsigned.sisx''' but '''QBluetooth.sis''' instead.
@@ -329,7 +328,7 @@ These are two different things. The '''QBluetooth.sis''' needs signing in order 
 
 To include the following lines to your .pro file to use it.
 
-{{{
+----
 symbian
 {
         customrules.pkg_prerules  = \
@@ -339,12 +338,12 @@ symbian
 
         DEPLOYMENT += customrules
 }
-}}}
+----
 
 ----------------------------------------------------------------------------
-Author:     ravi4frenz
+Author:     user1
 Created:    04/04/11 19:09:53
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Sorry sir, I forgot to notice that. Thanks for the help. I will try that and post here.
