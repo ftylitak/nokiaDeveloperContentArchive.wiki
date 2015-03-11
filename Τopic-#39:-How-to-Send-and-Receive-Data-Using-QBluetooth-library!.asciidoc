@@ -1,8 +1,7 @@
-Topic #39 - How to Send and Receive Data Using QBluetooth library!
 ----------------------------------------------------------------------------
-Author:     rajeevsahu
+Author:     user1
 Created:    06/28/11 17:44:22
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Hi,
@@ -22,7 +21,7 @@ QByteArray data = { 0xb1, 0x00, 170, 0x00, 65, 0, 28, 01, 21, 0xbb }; from mobil
 
 I read the doc of "QBtSerialPortClient.h" and found the followings:
 
-{{{
+----
 public slots:
 
     /**
@@ -53,7 +52,7 @@ signals:
      */
     void dataReceived(const QString & data);
 
-}}}
+----
 
 How can I use these Signals and Slots for communication from mobile1 to mobile2 and vice versa.
 
@@ -64,7 +63,7 @@ Thanks...
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    06/28/11 18:38:19
-Moderators:
+
 ----------------------------------------------------------------------------
 
 This warning means that you are trying to connect to the other device at Serial Port Profile more than once at the same time. I would suppose that you call it once, it get connected or is trying to connect and at the same time you call it 3 more times somewhere of some reason.
@@ -86,9 +85,9 @@ Once again, spend some time looking at the example that i have sent you. In ''!Q
 Regards
 
 ----------------------------------------------------------------------------
-Author:     rajeevsahu
+Author:     user1
 Created:    06/29/11 18:41:07
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Thanks favoritas37!
@@ -97,7 +96,7 @@ I tried as per your suggestion in the following way...
 
 I reimplemented the Client.cpp like the following:
 
-{{{
+----
 #include "Client.h"
 #include <QBtAuxFunctions.h>
 
@@ -186,12 +185,12 @@ void Client::sendMessageRequest(QByteArray dataStr)
     }
 }
 
-}}}
+----
 
 My main screen where i want to connect and send data to other device is like the following:
 
 
-{{{
+----
 #include "Home.h"
 #include "ui_Home.h"
 
@@ -413,7 +412,7 @@ void Home::newSerialServiceFound(const QBtDevice& dev, const QBtService& serv)
         emit serialParamRetreived(dev, serv);
     }
 }
-}}}
+----
 
 But the above code crashes when I tried to connect.
 How could I connect, pair and then send data to other device.
@@ -421,9 +420,9 @@ How could I connect, pair and then send data to other device.
 Please help me.
 
 ----------------------------------------------------------------------------
-Author:     rajeevsahu
+Author:     user1
 Created:    07/05/11 09:40:20
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Hi favoritas37,
@@ -432,7 +431,7 @@ I am little confused. Actually I have a hardware device which emits Bluetooth da
 
 So as per my idea I just implemented the Client with following Signal/Slots....
 
-{{{
+----
     client = new QBtSerialPortClient(this);
 
     connect(client, SIGNAL(connectedToHW()),
@@ -449,11 +448,11 @@ So as per my idea I just implemented the Client with following Signal/Slots....
 
     connect(client, SIGNAL(error(QBtSerialPortClient::ErrorCode)),
             this, SLOT(errorReport(QBtSerialPortClient::ErrorCode)));
-}}}
+----
 
 So that after successful pairing I'll get the Data from the Hardware device like:
 
-{{{
+----
 void Client::dataReceivedReport(const QString data)
 {
     int nLen = data.length();
@@ -461,7 +460,7 @@ void Client::dataReceivedReport(const QString data)
     str += data;
     qDebug() << "Data received are: " << str; '''// Getting Garbage data'''
 }
-}}}
+----
 
 As per the code I am able to receive the data but not able to convert the QString data, as the Hardware device gives the data in Hexadecimal form and I am trying to display it in String format.
 
@@ -472,7 +471,7 @@ Thanks...
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    07/05/11 12:56:10
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Yes your approach is correct.
@@ -481,26 +480,26 @@ About the heximal data, you can get them with various ways. I just have one ques
 
 To begin with you can do the following to convert every byte to a heximal string:
 
-{{{
+----
 QString hexStr = QString();
 
  for(int i=0; i<data.length(); i++)
      hexStr +=  "0x" + QString("%1").arg(data.at(i).unicode(),0,16) + ", ";
 
 cout << hexStr.toAscii().data() << endl;
-}}}
+----
 
 ----------------------------------------------------------------------------
-Author:     rajeevsahu
+Author:     user1
 Created:    07/05/11 15:56:58
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Thanks. The code snippet works fine.
 
 Now when should I send Data to the Hardware device? Actually the hardware device operates on few commands in hexadecimal form. So I want to send some data. I have implemented following function in Home.cpp
 
-{{{
+----
 void Home::SendDataCommand()
 {
     QByteArray ba;
@@ -529,11 +528,11 @@ void Home::SendDataCommand()
                  pClient->sendMessageRequest(ba);
         }
 }
-}}}
+----
 
 And following function  in Client.cpp:
 
-{{{
+----
 void Client::sendMessageRequest(QByteArray dataStr)
 {
     if(client)
@@ -541,7 +540,7 @@ void Client::sendMessageRequest(QByteArray dataStr)
         client->sendData(dataStr);
     }
 }
-}}}
+----
 
 in return it will again emit some different data, which I'll receive in Client::dataReceivedReport(const QString data) function. So I just want to know when should I call that '''SendDataCommand()''' function to send data to hardware device???
 
@@ -550,7 +549,7 @@ Any ideas...
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    07/05/11 17:17:18
-Moderators:
+
 ----------------------------------------------------------------------------
 
 I think this question has to be answered by you. It really depends on what you want to do, what your device does and what you want to achieve by sending those data to the device. So at least from our side there is no restriction when to call the sendData function as long as the devices are connected.
