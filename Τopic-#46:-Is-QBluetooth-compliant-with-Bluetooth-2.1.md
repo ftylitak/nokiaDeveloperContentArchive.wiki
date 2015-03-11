@@ -1,8 +1,6 @@
-Topic #46 - Is QBluetooth compliant with Bluetooth 2.1 ?
 ----------------------------------------------------------------------------
-Author:     inpoculis
+Author:     user1
 Created:    10/08/12 18:25:51
-Moderators:
 ----------------------------------------------------------------------------
 
 Hello,
