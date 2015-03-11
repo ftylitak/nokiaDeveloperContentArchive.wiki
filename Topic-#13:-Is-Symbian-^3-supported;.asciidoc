@@ -1,7 +1,6 @@
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    01/25/11 16:39:10
-Moderators:
 ----------------------------------------------------------------------------
 
 Hello, as the title says, does the library works fine under Symbian !^3?
@@ -13,7 +12,6 @@ Thanks!
 ----------------------------------------------------------------------------
 Author:     lpvalente
 Created:    02/04/11 22:13:46
-Moderators:
 ----------------------------------------------------------------------------
 
 I use it on a Nokia N8, and it works fine. I haven't used all library features, though.
