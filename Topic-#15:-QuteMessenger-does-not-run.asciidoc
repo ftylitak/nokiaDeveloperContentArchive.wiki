@@ -1,8 +1,7 @@
-Topic #15 - QuteMessenger does not run
 ----------------------------------------------------------------------------
-Author:     zfreq
+Author:     user1
 Created:    01/27/11 12:03:20
-Moderators:
+
 ----------------------------------------------------------------------------
 
 I am able to compile (GCCE) QBluetooth library with QtCreator, there are a lot of warnings (_STLP_NO_BAD_ALLOC redefined), but it compiles okay (i think) because no errors. I also tried installing it on device and it installs okay.
@@ -21,7 +20,7 @@ Here are my .pro files:
 
 QBluetooth:
 
-{{{
+----
 uid3 = 0xE000D7CC
 
 TEMPLATE = lib
@@ -215,11 +214,11 @@ else {
             DeviceDiscoverer/Impl/QBtDeviceDiscoverer_stub.cpp
     }
 }
-}}}
+----
 
 QuteMessenger:
 
-{{{
+----
 TEMPLATE = app
 
 TARGET = QuteMessenger
@@ -300,12 +299,12 @@ win32 {
 }
 
 ICON = val1.svg
-}}}
+----
 
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    01/27/11 12:23:03
-Moderators:
+
 ----------------------------------------------------------------------------
 
 The thing is that, using Qt Creator you can build the library but you can't freeze the project. This step is needed so the .dso file is created.
@@ -317,7 +316,7 @@ Now its should work.
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    01/27/11 12:37:18
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Also, what do you mean by saying "''If i copy the QBluetooth.dso from the folder that comes with QuteMessenger, i am able to compile the QuteMessenger''".
@@ -325,9 +324,9 @@ Also, what do you mean by saying "''If i copy the QBluetooth.dso from the folder
 As the QuteMessenger's wiki page says, you have to copy the entire epoc32 folder and paste in the root folder of the Symbian SDK that you use. All the files in there are needed.
 
 ----------------------------------------------------------------------------
-Author:     zfreq
+Author:     user1
 Created:    01/27/11 12:52:03
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Yes! It works now!
