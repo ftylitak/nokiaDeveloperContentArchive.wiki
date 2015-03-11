@@ -1,8 +1,7 @@
-Topic #18 - QBluetooth on Windows
 ----------------------------------------------------------------------------
 Author:     dmartino
 Created:    02/07/11 17:33:12
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Hi!
@@ -18,7 +17,7 @@ Many thanks!
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    02/07/11 18:02:23
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Hello again!
@@ -32,9 +31,9 @@ Also there might be a limitation from the Bluesoleil part of the number of concu
 :)
 
 ----------------------------------------------------------------------------
-Author:     dmartino
+Author:     user1
 Created:    02/09/11 17:39:58
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Hi favoritas37,
@@ -156,7 +155,7 @@ Many thanks!
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    02/09/11 22:03:28
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Well the windows part of the library was not updated during a last change of the library API so it is logical that it can't compile.
@@ -168,9 +167,9 @@ Here is a link with the repository version 25 which was last checked to be worki
 The Bluesoleil SDK can be found here: http://www.bluesoleil.com/support/Intro.aspx?topic=Download_SDK
 
 ----------------------------------------------------------------------------
-Author:     dmartino
+Author:     user1
 Created:    02/10/11 00:48:11
-Moderators:
+
 ----------------------------------------------------------------------------
 
 I finally managed to make the dll! 
