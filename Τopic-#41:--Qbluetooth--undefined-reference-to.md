@@ -1,8 +1,7 @@
-Topic #41 - Qbluetooth : "undefined reference to"
 ----------------------------------------------------------------------------
-Author:     fatshadyDEV
+Author:     user1
 Created:    08/28/11 23:50:49
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Hi,
@@ -20,7 +19,7 @@ thanks to anyone who will help me :)
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    08/29/11 09:46:11
-Moderators:
+
 ----------------------------------------------------------------------------
 
 The problem is this line:
@@ -32,9 +31,9 @@ LIBS += -lC:\QBluetooth\Libs\QBluetooth_0x2003328D.dll
 :)
 
 ----------------------------------------------------------------------------
-Author:     fatshadyDEV
+Author:     user1
 Created:    08/29/11 13:33:22
-Moderators:
+
 ----------------------------------------------------------------------------
 
 thank you for the response.
@@ -50,17 +49,17 @@ i'm working on this problem from several weeks my mind is melting :P
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    08/29/11 14:52:53
-Moderators:
+
 ----------------------------------------------------------------------------
 
 [Option number 1:]
 
 Replace with this one:
 
-{{{
+----
 LIBS += -LC:/QBluetooth/Libs \
               -lQBluetooth_0x2003328D
-}}}
+----
 [Option number 2:]
 
 The simplest thing you could is to put the QBluetooth folder in the folder of your project.
@@ -69,16 +68,16 @@ So you will place the QBluetooth folder in C:\Programmi\OnlyASymbyanTest.
 
 Then in the .pro file you will write:
 
-{{{
+----
 INCLUDEPATH += QBluetooth
 LIBS += -lQBluetooth/Libs/QBluetooth_0x2003328D
-}}}
+----
 Generally speaking it would be good to read this [https://projects.developer.nokia.com/qbluetooth/wiki/buildIncludeWindows#Includingthelibrary wiki page].
 
 ----------------------------------------------------------------------------
-Author:     fatshadyDEV
+Author:     user1
 Created:    08/29/11 15:31:16
-Moderators:
+
 ----------------------------------------------------------------------------
 
 i said a wrong thing but i fixed it (i fixed the paths) ... the project name is : WillWork
@@ -91,7 +90,7 @@ i already read the wiki page you suggest a lot of times  but i didn't managed to
 probably i'm doing something wrong... i try to post the pro file... perhaps you may see something wrong..
 
 
-{{{
+----
 symbian:TARGET.UID3 = 0xE552E1A7
 
 symbian:TARGET.CAPABILITY += NetworkServices LocalServices UserEnvironment
@@ -116,20 +115,20 @@ SOURCES += \
     main.cpp
 
 
-}}}
+----
 
 ----------------------------------------------------------------------------
-Author:     fatshadyDEV
+Author:     user1
 Created:    08/29/11 16:22:16
-Moderators:
+
 ----------------------------------------------------------------------------
 
 it seams it's already installed... the box is checked so it is installed...
 
 ----------------------------------------------------------------------------
-Author:     fatshadyDEV
+Author:     user1
 Created:    08/30/11 14:20:31
-Moderators:
+
 ----------------------------------------------------------------------------
 
 I also tried on another pc even if the MSVC 2008 is installed the tool chain is not set... maybe i have to install something manually?
@@ -137,7 +136,7 @@ I also tried on another pc even if the MSVC 2008 is installed the tool chain is 
 ----------------------------------------------------------------------------
 Author:     pablomtz
 Created:    09/09/11 01:00:32
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Hi Rajeevsahu!
@@ -151,9 +150,9 @@ I need to receive hexa data, but I'm receive "3f" if the data is bigger than "7f
 thanks!
 
 ----------------------------------------------------------------------------
-Author:     fatshadyDEV
+Author:     user1
 Created:    09/18/11 20:31:28
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Hi favoritas37 i finally managed to fix the problem, i installed Visual C++ 2008 Express and now i have "Microsoft Visual c++ Compiler 9.0(x86) as toolchain.
@@ -165,15 +164,15 @@ thank you in advance
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    09/19/11 13:59:51
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Where exactly are you having errors. Can you run the project step by step to see which exact command gives you that error?
 
 ----------------------------------------------------------------------------
-Author:     fatshadyDEV
+Author:     user1
 Created:    09/19/11 15:25:48
-Moderators:
+
 ----------------------------------------------------------------------------
 
 if i try to use the debug i get 2 messages...
@@ -183,18 +182,18 @@ the second is an error : An exception was triggered : exception at 0x7c964ed1,co
 however i get error only if a try to create any object of the  Qbluetoot library...
 
 ----------------------------------------------------------------------------
-Author:     fatshadyDEV
+Author:     user1
 Created:    09/19/11 15:59:40
-Moderators:
+
 ----------------------------------------------------------------------------
 
 i tried to run the application both on windows7 64bit  and xp 32bit(on a vm) but the error is the same
 maybe the Visual C++ 2008 Express  i installed in not correct to compile and link the program... i don't know...  i tryed for 2 week to add that damn tool chain :)
 
 ----------------------------------------------------------------------------
-Author:     fatshadyDEV
+Author:     user1
 Created:    09/29/11 01:00:40
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Thank you favoritas37 !
@@ -207,7 +206,7 @@ thank you!
 ----------------------------------------------------------------------------
 Author:     favoritas37
 Created:    09/29/11 12:11:18
-Moderators:
+
 ----------------------------------------------------------------------------
 
 Unfortunately that is the catch with windows implementation. When the trial ends you can use the bluetooth to transfer at most 2MB per day at the free version.
