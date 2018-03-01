@@ -14,6 +14,7 @@ The goal of this article is to create a QML extendable base component that can b
 # Interaction Area 
 By saying Interaction Area we define the component where the image is loaded and shown which provides the ability to zoom/unzoom into the image and navigate around it.  It is purely written in QML using a [Flickable](http://qt-project.org/doc/qt-4.8/qml-flickable.html) element, a [PichArea](http://qt-project.org/doc/qt-4.8/qml-pincharea.html) element and an [Image](http://qt-project.org/doc/qt-4.8/qml-image.html) element. Lets see the code and right after it will be explained step by step:
 
+```qml
     import QtQuick 1.1
     
     Item {
@@ -109,7 +110,7 @@ By saying Interaction Area we define the component where the image is loaded and
             source: mainPage.source
         }
     }
-    
+``` 
 First step is to load the image and show it to the screen. For that an Image element will be used. To load an image to the Image element you just have to set the ''source'' property of the element and it will be loaded. Hold that the source can be either the absolute path of an image, the relative path or a URL used to request the image from a custom Image Provider (this will be also explaned along with ImageHandler further on). Keep in mind that if using the [Camera](http://doc.qt.digia.com/qtmobility-1.2/qml-camera.html) element, the captured images are also provided by a default Image Provider so in method [onImageCaptured](http://doc.qt.digia.com/qtmobility-1.2/qml-camera.html#onImageCaptured-signal) the ''preview'' argument will work just fine as the source. So the image is loaded but with its default size which is for example 7700x4400 (just a number, nothing specific). So since the screen is normally 360x640 we will be able to see only a small part of the image. For that reason next step was to add the image in a Flickable element for us to be able to scroll/navigate around the image. The Flickable element will be anchored to fill the screen thus making our screen the "window" to the image. By setting the contentWidth and contentHeight of the Flickable element we define the actual size of the image which will define the scrolling bounds when flicking. For convenience in next steps, the size of the Image element is chosen to be bound to the size of the content of the Flickable element and not the other way around (which would also be acceptable). By this binding we ensure that the size of the content of the Flickable element always equals the size of the image making the whole image visible.
     
 Having a so big image only at its full scale makes it useless. For that reason next step is to support zooming. To begin with, it is chosen that the initial content size of the Flickable element will be the such that the whole image will fit to screen. To make that possible we first calculate the aspect ratio of the image to be sure that we will never stretch or disform the image. These values are keep in properties ''minimumWidth'' & ''minimumHeight''. Having the image in its mimimum scale we proceed in adding a PinchArea element above the image. A PinchArea element is an invisible element which can be applied above any other element and is used to handle 2-finger gestures. By default it supports to set a target element, the upper and lower limits of the scaling and rotation that will be applied and we should be ready. But we are not. Unfortunately PinchArea transformations are applied having as center the center of the element that it is to be controlled. Naturally a user when making a gesture, expects the gesture to be applied according to the center of the distance of his 2 fingers. Imagine the case where the user wants to zoom in the upper left corner, piches and zooms in at the center of the image. That is unacceptable. So the target element support can/t be used. In its place we will be handling the raw touch events through the functions [onPichStarted](http://qt-project.org/doc/qt-4.8/qml-pincharea.html#onPinchStarted-signal), [ onPinchUpdated](http://qt-project.org/doc/qt-4.8/qml-pincharea.html)#onPinchUpdated-signal), [onPinchFinished](http://qt-project.org/doc/qt-4.8/qml-pincharea.html#onPinchFinished-signal) to calculate the scaling factor that will be applied centered to the center of the gesture. At every call of **onPinchUpdated** the scaling factor is calculated and is applied by resizing the content of the Flickable area using as center the center of the gesture. This takes place by the use of [Flickable::resizeContent](http://qt-project.org/doc/qt-4.8/qml-flickable.html#resizeContent-method) function.
@@ -142,6 +143,7 @@ Current action buttons used:
 # Main Page
 All the above elements form our application screen. Putting them all together is done in the MainPage.qml. Follows a small piece of code from that element:
 
+```cpp
     function saveCroppedImage()
     {
         var geometry = extractPortionGeometry();
@@ -168,12 +170,14 @@ All the above elements form our application screen. Putting them all together is
     
         return geometry;
     }
+```
 
 The **extractPortionGeometry** function is an auxiliary function that takes as input the Bounding Rectangle and the data by Interaction Area and calculates the size of the image portion translated in coordinates that apply to the original image. Calling this function we have the exact offset in the original image from where the cropping will take place and the width & height define till where.
 
 # Image Handler 
 The only C++ class of the project is created to give advanced operations that QML by itself can't provide. Follows the header file of the class and later on method-by-method the source code will be explained. Initially the class was created to be registered as a context property to be used as the medium to extract the data from an Image QML element. Having the data of the image in a QImage instance the whole world of Qt opens being able to do any operation needed, in our case save the image to the file system. Later on i thought, why supporting only the passing from QML to C++ and not both ways. That is when the class got a second role, the role of an Image Provider by inheriting from [QDeclerativeImageProvider](http://qt-project.org/doc/qt-4.8/qdeclarativeimageprovider.html). Now it is able to also provide to any QML element of any image requested as long as the image is made accessible through the function **makeImageAvailable**. An interesting point here is that by having a QMap storing images represented by a unique string the ImageHandler can work as a runtime image storage. Create any image you want at runtime, store it there and it will be accessible whenever needed. The whole packet in my opinion is a very good tool that unties our hands from issues of interconnection between C++ and QML.
 
+```cpp
     #ifndef IMAGEHANDLER_H
     #define IMAGEHANDLER_H
     
@@ -236,6 +240,7 @@ The only C++ class of the project is created to give advanced operations that QM
     };
 
     #endif // IMAGEHANDLER_H
+```
 
 * extractQImage (QObject *imageObj, const double offsetX, const double offsetY, const double width, const double height)
 The main function used to convert an Image QML element to a QImage instance. First argument is the Image QML element. In QML when calling the function use the id of the Image Element as first argument and it will be fine. The rest arguments, if not used will indicate that the QImage returned will contain exactly the same image as the original image. If any of those is set the function will return a QImage containing the portion of the image define by those variables.
@@ -243,6 +248,7 @@ The main function used to convert an Image QML element to a QImage instance. Fir
 * requestImage(const QString &id, QSize *size, const QSize &requestedSize)
 The virtual function of QDeclarativeImageProvider that had to be implemented. The implementation is pretty clear, a simple lookup to see if the image requested exists. If it does, it returns the image. If not, it returns white image matching the size of the requestedSize. 
    
+```
         #include <QGraphicsObject>
         #include "imagehandler.h"
         #include <QImage>
@@ -325,18 +331,20 @@ The virtual function of QDeclarativeImageProvider that had to be implemented. Th
     
             return *selectedImage;
         }
+```
    
 ## How to make the class visible to QML
 After the creation of an instance of ImageProvider 2 function calls have to be done to make it fully available to QML. First add it as a context property. Thus it will be accessible (and all its methods) through QML by the name given. The second call is to register the class as an Image Provider to the declarative engine. 
     
 From the main.cpp
 
+```cpp
     ImageHandler imageHandler("imageRepository");
 
     QmlApplicationViewer viewer;
     viewer.rootContext()->setContextProperty("imageHandler", &imageHandler);
     viewer.engine()->addImageProvider(imageHandler.providerName(), &imageHandler);
-    
+```    
 
 Of course this could be implemented as a QML plugin so the above step would be unnecessary...but that is keep for the future. 
 
