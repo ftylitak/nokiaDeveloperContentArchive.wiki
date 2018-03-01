@@ -248,7 +248,7 @@ The main function used to convert an Image QML element to a QImage instance. Fir
 * requestImage(const QString &id, QSize *size, const QSize &requestedSize)
 The virtual function of QDeclarativeImageProvider that had to be implemented. The implementation is pretty clear, a simple lookup to see if the image requested exists. If it does, it returns the image. If not, it returns white image matching the size of the requestedSize. 
    
-```
+```cpp
         #include <QGraphicsObject>
         #include "imagehandler.h"
         #include <QImage>
